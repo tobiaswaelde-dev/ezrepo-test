@@ -5,6 +5,6 @@
   "description": "Outdated packages for tests of package updates",
   "dependencies": {
     "escape-string-regexp": "4.0.0",
-    "picocolors": "1.1.0"
+    "picocolors": "1.1.1"
   }
 }
