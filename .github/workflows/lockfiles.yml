@@ -1,0 +1,25 @@
+name: Lockfiles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check that every lockfile matches its manifest
+        run: |
+          npm ci --ignore-scripts
+          npm ci --ignore-scripts --prefix packages/restart
+          npm ci --ignore-scripts --prefix packages/new-commit
